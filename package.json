@@ -1,0 +1,17 @@
+{
+  "name": "benefitsmini",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leng03/benefitsmini.git"
+  },
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.0"
+  }
+}
