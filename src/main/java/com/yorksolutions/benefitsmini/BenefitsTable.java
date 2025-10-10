@@ -8,10 +8,17 @@ import jakarta.persistence.Id;
 @Entity
 public class BenefitsTable {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    public Long id;
-    public String username;
-    public String password;
-    public Boolean isOwner;
-    public String benefit;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+    private String username;
+    private String password;
+
+    public BenefitsTable(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
+    public BenefitsTable() {
+
+    }
 }

@@ -1,7 +1,7 @@
 import {Button, Form, FormControl, FormGroup, FormLabel, FormText} from "react-bootstrap";
 import {useState} from "react";
 
-function Register({handleRegister}) {
+function Register({handleRegister, back}) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
@@ -21,6 +21,7 @@ function Register({handleRegister}) {
                 </FormGroup>
                 <Button type="submit">Register</Button>
             </Form>
+            <Button variant="danger" type="submit" onClick={back}>Cancel</Button>
         </div>
     )
         ;

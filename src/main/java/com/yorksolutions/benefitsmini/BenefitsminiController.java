@@ -12,25 +12,31 @@ import java.util.UUID;
 @RequestMapping("/")
 public class BenefitsminiController {
 
-    private final BenefitsminiRepository benefitsminiRepository;
+    private BenefitsminiService benefitsminiService;
 
     @Autowired
-    public BenefitsminiController(@NonNull BenefitsminiRepository benefitsminiRepository) {
-        this.benefitsminiRepository = benefitsminiRepository;
+    public BenefitsminiController(@NonNull BenefitsminiService benefitsminiService) {
+        this.benefitsminiService = benefitsminiService;
     }
 
+//    return whatever input/string I put in i.e. localhost:8080/?input=someString
+    @CrossOrigin
     @GetMapping("/")
     String echo(@RequestParam String input) {
         return input;
     }
 
+    @CrossOrigin
     @GetMapping("/login")
-    UUID login(@RequestParam String username, @RequestParam String password) {
-        var result = benefitsminiRepository.findByUsernameAndPassword(username, password);
-        if (result.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid username or password");
-        }
-        return UUID.randomUUID();
+    Boolean login(@RequestParam String username, @RequestParam String password) {
+        return benefitsminiService.login(username, password);
     }
+
+    @CrossOrigin
+    @GetMapping("/register")
+    public void register(@RequestParam String username, @RequestParam String password) {
+        benefitsminiService.register(username, password);
+    }
+
 
 }
